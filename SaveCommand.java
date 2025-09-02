@@ -1,10 +1,9 @@
 package editor;
 
 import javax.swing.*;
+import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.OutputStream;
-import java.nio.file.Files;
-import java.nio.file.Paths;
 
 public class SaveCommand extends Command{
 
@@ -14,11 +13,16 @@ public class SaveCommand extends Command{
 
     @Override
     public void execute() {
-        try(OutputStream stream = Files.newOutputStream(Paths.get(editor.jTextField.getText()))){
-            stream.write(editor.textArea.getText().getBytes());
-        } catch (IOException e) {
-            JOptionPane.showMessageDialog(editor, "Cannot load file",
-                    "ERROR", JOptionPane.WARNING_MESSAGE);
+        editor.fileChooser.setVisible(true);
+        int returnValue = editor.fileChooser.showSaveDialog(null);
+        if(returnValue == JFileChooser.APPROVE_OPTION){
+            try (OutputStream stream = new FileOutputStream(editor.fileChooser.getSelectedFile())) {
+                stream.write(editor.textArea.getText().getBytes());
+            } catch (IOException e) {
+                JOptionPane.showMessageDialog(editor, "Cannot save file",
+                        "ERROR", JOptionPane.WARNING_MESSAGE);
+            }
         }
+        editor.fileChooser.setVisible(false);
     }
 }

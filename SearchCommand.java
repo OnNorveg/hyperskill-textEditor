@@ -23,21 +23,22 @@ public class SearchCommand extends Command implements ItemListener {
             Runnable search = () -> {
                 String patternString = editor.jTextField.getText();
                 String matcherString = editor.textArea.getText();
-                List<Integer> searches = new ArrayList<>();
+                List<Integer[]> searches = new ArrayList<>();
                 if (useRegEx) {
                     Pattern pattern = Pattern.compile(patternString);
                     Matcher matcher = pattern.matcher(matcherString);
                     while (matcher.find()) {
-                        searches.add(matcher.start());
+                        searches.add(new Integer[]{matcher.start(),matcher.end() - matcher.start()});
                     }
-                    editor.searchLength = matcher.group().length();
                 } else {
                     int fromIndex = 0;
                     while (matcherString.indexOf(patternString, fromIndex) != -1) {
-                        searches.add(matcherString.indexOf(patternString, fromIndex));
+                        searches.add(
+                                new Integer[]{
+                                        matcherString.indexOf(patternString, fromIndex), patternString.length()
+                                });
                         fromIndex = matcherString.indexOf(patternString, fromIndex) + patternString.length();
                     }
-                    editor.searchLength = patternString.length();
                 }
                 if(!searches.isEmpty()) {
                     editor.searches = searches;

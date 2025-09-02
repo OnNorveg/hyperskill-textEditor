@@ -13,7 +13,7 @@ public class NextMatchCommand extends Command{
             if(editor.currentSearch >= editor.searches.size()){
                 editor.currentSearch = 0;
             }
-            editor.selectText(editor.searches.get(editor.currentSearch),editor.searchLength);
+            editor.selectText(editor.searches.get(editor.currentSearch));
         }
     }
 }

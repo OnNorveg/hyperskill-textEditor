@@ -13,15 +13,13 @@ public class TextEditor extends JFrame {
     JButton nextMatchButton;
     JButton previousMatchButton;
     JTextArea textArea;
-    JMenu jMenu;
     JMenuItem jMenuFile;
     JMenuItem jMenuSearch;
     JFileChooser fileChooser;
     JCheckBox useRegExCheckbox;
 
-    List<Integer> searches;
+    List<Integer[]> searches;
     int currentSearch;
-    int searchLength = 0;
 
 
     public TextEditor() {
@@ -80,13 +78,12 @@ public class TextEditor extends JFrame {
         JMenuBar jMenuBar = new JMenuBar();
         jMenuBar.setPreferredSize(new Dimension(500,20));
         //add File menu
-        jMenu = new JMenu("Menu");
         jMenuFile = new JMenu("File");
-        jMenu.setName("MenuFile");
+        jMenuFile.setName("MenuFile");
         JMenuItem menuLoad = new JMenuItem("Load");
         JMenuItem menuSave = new JMenuItem("Save");
         JMenuItem menuExit = new JMenuItem("Exit");
-        menuLoad.setName("MenuLoad");
+        menuLoad.setName("MenuOpen");
         menuSave.setName("MenuSave");
         menuExit.setName("MenuExit");
         jMenuFile.add(menuLoad);
@@ -98,11 +95,10 @@ public class TextEditor extends JFrame {
                 executeCommand(new SaveCommand(this)));
         menuExit.addActionListener(actionEvent ->
                 dispose());
-        jMenu.add(jMenuFile);
-        jMenuBar.add(jMenu);
+        jMenuBar.add(jMenuFile);
         //add Search menu
         jMenuSearch = new JMenu("Search");
-        jMenu.setName("MenuSearch");
+        jMenuSearch.setName("MenuSearch");
         JMenuItem menuSearch = new JMenuItem("Start search");
         JMenuItem menuPreviousMatch = new JMenuItem("Previous match");
         JMenuItem menuNextMatch = new JMenuItem("Next match");
@@ -123,7 +119,10 @@ public class TextEditor extends JFrame {
                 executeCommand(new PreviousMatchCommand(this)));
         menuNextMatch.addActionListener(e ->
                 executeCommand(new NextMatchCommand(this)));
-        useRegEx.addItemListener(searchCommand);
+        useRegEx.addActionListener(e ->
+                useRegExCheckbox.setSelected(!useRegExCheckbox.isSelected())
+        );
+
         setJMenuBar(jMenuBar);
     }
 
@@ -173,9 +172,9 @@ public class TextEditor extends JFrame {
         return new ImageIcon(scaledImage);
     }
 
-    void selectText(int index, int length){
-        textArea.setCaretPosition(index + length);
-        textArea.select(index, index + length);
+    void selectText(Integer[] indexes){
+        textArea.setCaretPosition(indexes[0] + indexes[1]);
+        textArea.select(indexes[0], indexes[0] + indexes[1]);
         textArea.grabFocus();
     }
 }
