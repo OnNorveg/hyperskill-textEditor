@@ -8,11 +8,12 @@ public class NextMatchCommand extends Command{
 
     @Override
     public void execute() {
-        if(searches != null){
-            if(!currentSearch.hasNext()){
-                currentSearch = searches.listIterator();
+        editor.currentSearch++;
+        if(editor.searches != null){
+            if(editor.currentSearch >= editor.searches.size()){
+                editor.currentSearch = 0;
             }
-            editor.selectText(currentSearch.next(),searchLength);
+            editor.selectText(editor.searches.get(editor.currentSearch),editor.searchLength);
         }
     }
 }

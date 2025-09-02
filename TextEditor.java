@@ -2,6 +2,7 @@ package editor;
 
 import javax.swing.*;
 import java.awt.*;
+import java.util.List;
 
 public class TextEditor extends JFrame {
 
@@ -13,13 +14,19 @@ public class TextEditor extends JFrame {
     JButton previousMatchButton;
     JTextArea textArea;
     JMenu jMenu;
+    JMenuItem jMenuFile;
+    JMenuItem jMenuSearch;
     JFileChooser fileChooser;
     JCheckBox useRegExCheckbox;
+
+    List<Integer> searches;
+    int currentSearch;
+    int searchLength = 0;
 
 
     public TextEditor() {
         super("Text Editor");
-        addMenu();
+        addMenus();
         addOpenButton();
         addSaveButton();
         addFilenameField();
@@ -43,7 +50,7 @@ public class TextEditor extends JFrame {
     private void addFilenameField(){
         jTextField = new JTextField(18);
         jTextField.setPreferredSize(new Dimension(200,30));
-        jTextField.setName("FilenameField");
+        jTextField.setName("SearchField");
         add(jTextField);
     }
 
@@ -69,10 +76,12 @@ public class TextEditor extends JFrame {
         add(openButton);
     }
 
-    private void addMenu(){
+    private void addMenus(){
         JMenuBar jMenuBar = new JMenuBar();
         jMenuBar.setPreferredSize(new Dimension(500,20));
-        jMenu = new JMenu("File");
+        //add File menu
+        jMenu = new JMenu("Menu");
+        jMenuFile = new JMenu("File");
         jMenu.setName("MenuFile");
         JMenuItem menuLoad = new JMenuItem("Load");
         JMenuItem menuSave = new JMenuItem("Save");
@@ -80,19 +89,44 @@ public class TextEditor extends JFrame {
         menuLoad.setName("MenuLoad");
         menuSave.setName("MenuSave");
         menuExit.setName("MenuExit");
-        jMenu.add(menuLoad);
-        jMenu.add(menuSave);
-        jMenu.addSeparator();
-        jMenu.add(menuExit);
-        jMenuBar.add(jMenu);
+        jMenuFile.add(menuLoad);
+        jMenuFile.add(menuSave);
+        jMenuFile.add(menuExit);
         menuLoad.addActionListener(actionEvent ->
                 executeCommand(new LoadCommand(this)));
         menuSave.addActionListener(actionEvent ->
                 executeCommand(new SaveCommand(this)));
         menuExit.addActionListener(actionEvent ->
                 dispose());
-        add(jMenuBar);
+        jMenu.add(jMenuFile);
+        jMenuBar.add(jMenu);
+        //add Search menu
+        jMenuSearch = new JMenu("Search");
+        jMenu.setName("MenuSearch");
+        JMenuItem menuSearch = new JMenuItem("Start search");
+        JMenuItem menuPreviousMatch = new JMenuItem("Previous match");
+        JMenuItem menuNextMatch = new JMenuItem("Next match");
+        JMenuItem useRegEx = new JMenuItem("Use regular expressions");
+        menuSearch.setName("MenuStartSearch");
+        menuPreviousMatch.setName("MenuPreviousMatch");
+        menuNextMatch.setName("MenuNextMatch");
+        useRegEx.setName("MenuUseRegExp");
+        jMenuSearch.add(menuSearch);
+        jMenuSearch.add(menuPreviousMatch);
+        jMenuSearch.add(menuNextMatch);
+        jMenuSearch.add(useRegEx);
+        jMenuBar.add(jMenuSearch);
+        SearchCommand searchCommand = new SearchCommand(this);
+        menuSearch.addActionListener(e ->
+                executeCommand(searchCommand));
+        menuPreviousMatch.addActionListener(e ->
+                executeCommand(new PreviousMatchCommand(this)));
+        menuNextMatch.addActionListener(e ->
+                executeCommand(new NextMatchCommand(this)));
+        useRegEx.addItemListener(searchCommand);
+        setJMenuBar(jMenuBar);
     }
+
 
     private void addSearchButtons(){
         searchButton = new JButton(covertImage("Text Editor/task/src/editor/search.png"));
@@ -110,13 +144,15 @@ public class TextEditor extends JFrame {
         nextMatchButton = new JButton(covertImage("Text Editor/task/src/editor/next.png"));
         nextMatchButton.setName("NextMatchButton");
         nextMatchButton.setPreferredSize(new Dimension(30, 30));
+        nextMatchButton.addActionListener(e -> executeCommand(new NextMatchCommand(this)));
         add(nextMatchButton);
     }
 
     private void addPreviousMatchButton (){
         previousMatchButton = new JButton(covertImage("Text Editor/task/src/editor/previous.png"));
-        previousMatchButton.setName("NextMatchButton");
+        previousMatchButton.setName("PreviousMatchButton");
         previousMatchButton.setPreferredSize(new Dimension(30, 30));
+        previousMatchButton.addActionListener(e -> executeCommand(new PreviousMatchCommand(this)));
         add(previousMatchButton);
     }
 
