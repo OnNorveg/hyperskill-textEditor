@@ -136,4 +136,10 @@ public class TextEditor extends JFrame {
         Image scaledImage = icon.getImage().getScaledInstance(30, 30, Image.SCALE_DEFAULT);
         return new ImageIcon(scaledImage);
     }
+
+    void selectText(int index, int length){
+        textArea.setCaretPosition(index + length);
+        textArea.select(index, index + length);
+        textArea.grabFocus();
+    }
 }
