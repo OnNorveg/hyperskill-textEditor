@@ -158,7 +158,6 @@ public class TextEditor extends JFrame {
     private void addUseRegExCheckbox(SearchCommand searchCommand){
         useRegExCheckbox = new JCheckBox("Use regex", false);
         useRegExCheckbox.setName("UseRegExCheckbox");
-        useRegExCheckbox.addItemListener(searchCommand);
         add(useRegExCheckbox);
     }
 

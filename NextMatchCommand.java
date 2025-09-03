@@ -1,5 +1,7 @@
 package editor;
 
+import java.util.Arrays;
+
 public class NextMatchCommand extends Command{
 
     NextMatchCommand(TextEditor editor) {
@@ -14,6 +16,7 @@ public class NextMatchCommand extends Command{
                 editor.currentSearch = 0;
             }
             editor.selectText(editor.searches.get(editor.currentSearch));
+            System.out.println(Arrays.toString(editor.searches.get(editor.currentSearch)));
         }
     }
 }

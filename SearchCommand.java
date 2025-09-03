@@ -8,13 +8,10 @@ import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-public class SearchCommand extends Command implements ItemListener {
-
-    boolean useRegEx;
+public class SearchCommand extends Command {
 
     SearchCommand(TextEditor editor) {
         super(editor);
-        useRegEx = false;
     }
 
     @Override
@@ -24,7 +21,7 @@ public class SearchCommand extends Command implements ItemListener {
                 String patternString = editor.jTextField.getText();
                 String matcherString = editor.textArea.getText();
                 List<Integer[]> searches = new ArrayList<>();
-                if (useRegEx) {
+                if (editor.useRegExCheckbox.isSelected()) {
                     Pattern pattern = Pattern.compile(patternString);
                     Matcher matcher = pattern.matcher(matcherString);
                     while (matcher.find()) {
@@ -48,10 +45,5 @@ public class SearchCommand extends Command implements ItemListener {
             };
             SwingUtilities.invokeLater(search);
         }
-    }
-
-    @Override
-    public void itemStateChanged(ItemEvent e) {
-        useRegEx = e.getStateChange() == ItemEvent.SELECTED;
     }
 }
